@@ -13,9 +13,12 @@
 
     <!-- Google Fonts (Font Lucu untuk Anak) -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Mandarin (Noto Sans SC) agar karakter terbaca jelas -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
-        body { font-family: 'Fredoka', sans-serif; }
+        body { font-family: 'Fredoka', 'Noto Sans SC', sans-serif; }
         
         /* Animasi Tombol */
         .btn-bounce:active { transform: scale(0.95); }
@@ -35,19 +38,23 @@
 </head>
 <body class="bg-doodle text-gray-800 h-screen overflow-hidden relative selection:bg-yellow-200">
 
+    <!-- AUDIO PLAYER (Hidden) -->
+    <audio id="effectPlayer"></audio>
+
     <!-- 1. HALAMAN UTAMA (MENU KATEGORI) -->
     <div id="home-screen" class="absolute inset-0 flex flex-col p-6 transition-all duration-500 ease-in-out z-10">
         <!-- Header -->
         <div class="text-center mb-8 mt-4 relative">
-            <!-- Tombol Ganti Bahasa -->
-            <button onclick="toggleLanguage()" class="absolute right-0 top-0 bg-white p-2 rounded-full shadow-md hover:shadow-lg transition btn-bounce">
-                <img id="lang-icon" src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" alt="Bahasa" class="w-8 h-8 rounded-full object-cover border-2 border-gray-200">
+            <!-- Tombol Ganti Bahasa (3 Bahasa) -->
+            <button onclick="toggleLanguage()" class="absolute right-0 top-0 bg-white p-2 rounded-full shadow-md hover:shadow-lg transition btn-bounce z-50 flex items-center gap-2 border-2 border-blue-100">
+                <img id="lang-icon" src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" alt="Bahasa" class="w-8 h-8 rounded-full object-cover border border-gray-200">
+                <span id="lang-label" class="font-bold text-sm text-blue-600 hidden md:block">ID</span>
             </button>
 
             <h1 class="text-4xl md:text-6xl font-bold text-blue-600 drop-shadow-sm animate-bounce">
-                <i class="fa-solid fa-book-open-reader text-yellow-400"></i> <span data-lang-id="Ensiklopedia" data-lang-en="Encyclopedia">Ensiklopedia</span>
+                <i class="fa-solid fa-book-open-reader text-yellow-400"></i> <span data-lang-id="Ensiklopedia" data-lang-en="Encyclopedia" data-lang-cn="百科全书">Ensiklopedia</span>
             </h1>
-            <p class="text-lg text-blue-400 font-semibold mt-2" data-lang-id="Jelajahi Dunia Ajaib!" data-lang-en="Explore the Magical World!">Jelajahi Dunia Ajaib!</p>
+            <p class="text-lg text-blue-400 font-semibold mt-2" data-lang-id="Jelajahi Dunia Ajaib!" data-lang-en="Explore the Magical World!" data-lang-cn="探索神奇的世界！">Jelajahi Dunia Ajaib!</p>
         </div>
 
         <!-- Grid Kategori -->
@@ -57,37 +64,37 @@
                 <!-- Hewan -->
                 <button onclick="openCategory('hewan')" class="group btn-bounce bg-orange-100 hover:bg-orange-200 border-4 border-orange-300 rounded-3xl p-6 flex flex-col items-center gap-3 shadow-lg transition card-hover">
                     <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-sm text-4xl">🦁</div>
-                    <span class="text-xl font-bold text-orange-600" data-lang-id="Hewan" data-lang-en="Animals">Hewan</span>
+                    <span class="text-xl font-bold text-orange-600" data-lang-id="Hewan" data-lang-en="Animals" data-lang-cn="动物">Hewan</span>
                 </button>
 
                 <!-- Tumbuhan -->
                 <button onclick="openCategory('tumbuhan')" class="group btn-bounce bg-green-100 hover:bg-green-200 border-4 border-green-300 rounded-3xl p-6 flex flex-col items-center gap-3 shadow-lg transition card-hover">
                     <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-sm text-4xl">🌻</div>
-                    <span class="text-xl font-bold text-green-600" data-lang-id="Tumbuhan" data-lang-en="Plants">Tumbuhan</span>
+                    <span class="text-xl font-bold text-green-600" data-lang-id="Tumbuhan" data-lang-en="Plants" data-lang-cn="植物">Tumbuhan</span>
                 </button>
 
                 <!-- Transportasi -->
                 <button onclick="openCategory('transportasi')" class="group btn-bounce bg-blue-100 hover:bg-blue-200 border-4 border-blue-300 rounded-3xl p-6 flex flex-col items-center gap-3 shadow-lg transition card-hover">
                     <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-sm text-4xl">🚀</div>
-                    <span class="text-xl font-bold text-blue-600" data-lang-id="Kendaraan" data-lang-en="Vehicles">Kendaraan</span>
+                    <span class="text-xl font-bold text-blue-600" data-lang-id="Kendaraan" data-lang-en="Vehicles" data-lang-cn="交通工具">Kendaraan</span>
                 </button>
 
                 <!-- Tubuh Manusia -->
                 <button onclick="openCategory('tubuh')" class="group btn-bounce bg-rose-100 hover:bg-rose-200 border-4 border-rose-300 rounded-3xl p-6 flex flex-col items-center gap-3 shadow-lg transition card-hover">
                     <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-sm text-4xl">🧠</div>
-                    <span class="text-xl font-bold text-rose-600" data-lang-id="Tubuh Kita" data-lang-en="Our Body">Tubuh Kita</span>
+                    <span class="text-xl font-bold text-rose-600" data-lang-id="Tubuh Kita" data-lang-en="Our Body" data-lang-cn="身体">Tubuh Kita</span>
                 </button>
 
                 <!-- Tata Surya -->
                 <button onclick="openCategory('angkasa')" class="group btn-bounce bg-indigo-100 hover:bg-indigo-200 border-4 border-indigo-300 rounded-3xl p-6 flex flex-col items-center gap-3 shadow-lg transition card-hover">
                     <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-sm text-4xl">🪐</div>
-                    <span class="text-xl font-bold text-indigo-600" data-lang-id="Angkasa" data-lang-en="Space">Angkasa</span>
+                    <span class="text-xl font-bold text-indigo-600" data-lang-id="Angkasa" data-lang-en="Space" data-lang-cn="太空">Angkasa</span>
                 </button>
 
                 <!-- Profesi -->
                 <button onclick="openCategory('profesi')" class="group btn-bounce bg-yellow-100 hover:bg-yellow-200 border-4 border-yellow-300 rounded-3xl p-6 flex flex-col items-center gap-3 shadow-lg transition card-hover">
                     <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-sm text-4xl">👨‍⚕️</div>
-                    <span class="text-xl font-bold text-yellow-600" data-lang-id="Profesi" data-lang-en="Professions">Profesi</span>
+                    <span class="text-xl font-bold text-yellow-600" data-lang-id="Profesi" data-lang-en="Professions" data-lang-cn="职业">Profesi</span>
                 </button>
 
             </div>
@@ -134,186 +141,205 @@
                     Singa adalah raja hutan. Dia memiliki surai yang lebat dan auman yang sangat keras!
                 </p>
 
-                <!-- Tombol Suara -->
-                <button onclick="speakText()" class="w-full py-3 bg-yellow-400 hover:bg-yellow-500 text-yellow-900 rounded-xl font-bold text-lg shadow-md transition flex items-center justify-center gap-2 btn-bounce">
-                    <i class="fa-solid fa-volume-high"></i> <span data-lang-id="Bacakan untukku!" data-lang-en="Read for me!">Bacakan untukku!</span>
-                </button>
+                <!-- Container Tombol Aksi -->
+                <div class="flex flex-col gap-3">
+                    <!-- Tombol Suara Hewan/Kendaraan (Dinamis) -->
+                    <button id="btn-real-sound" onclick="playRealSound()" class="hidden w-full py-3 bg-blue-400 hover:bg-blue-500 text-white rounded-xl font-bold text-lg shadow-md transition flex items-center justify-center gap-2 btn-bounce">
+                        <i class="fa-solid fa-music"></i> <span data-lang-id="Dengar Suaranya" data-lang-en="Hear the Sound" data-lang-cn="听声音">Dengar Suaranya</span>
+                    </button>
+
+                    <!-- Tombol Bacakan (TTS) -->
+                    <button onclick="speakText()" class="w-full py-3 bg-yellow-400 hover:bg-yellow-500 text-yellow-900 rounded-xl font-bold text-lg shadow-md transition flex items-center justify-center gap-2 btn-bounce">
+                        <i class="fa-solid fa-volume-high"></i> <span data-lang-id="Bacakan Penjelasan" data-lang-en="Read Explanation" data-lang-cn="朗读解释">Bacakan Penjelasan</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- DATA & LOGIC -->
     <script>
-        // --- STATE BAHASA ---
-        let currentLang = 'id'; // Default Bahasa Indonesia
+        // --- STATE BAHASA (3 Bahasa) ---
+        const langs = ['id', 'en', 'cn'];
+        let langIndex = 0; // 0=ID, 1=EN, 2=CN
+        let currentLang = langs[langIndex];
 
-        // --- 1. DATABASE PENGETAHUAN (BILINGUAL & DIPERLUAS) ---
+        const flagIcons = {
+            id: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg",
+            en: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg",
+            cn: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg"
+        };
+
+        const langLabels = {
+            id: "ID",
+            en: "EN",
+            cn: "CN"
+        };
+
+        // --- 1. DATABASE PENGETAHUAN (TRILINGUAL + AUDIO URLS) ---
+        // Catatan: Menggunakan file .ogg dari Wikimedia Commons yang public domain
         const encyclopedia = {
             hewan: {
                 color: 'orange',
-                title: { id: 'Hewan', en: 'Animals' },
+                title: { id: 'Hewan', en: 'Animals', cn: '动物' },
                 items: [
-                    // 50++ HEWAN
-                    { icon: '🦁', name: { id: 'Singa', en: 'Lion' }, desc: { id: 'Raja hutan dengan surai lebat dan auman yang keras.', en: 'King of the jungle with a thick mane and loud roar.' } },
-                    { icon: '🐘', name: { id: 'Gajah', en: 'Elephant' }, desc: { id: 'Hewan darat terbesar dengan belalai panjang dan telinga lebar.', en: 'Largest land animal with a long trunk and wide ears.' } },
-                    { icon: '🦒', name: { id: 'Jerapah', en: 'Giraffe' }, desc: { id: 'Hewan tertinggi di dunia, lehernya panjang untuk makan daun di pohon.', en: 'Tallest animal on Earth, its long neck helps eat leaves from tall trees.' } },
-                    { icon: '🐬', name: { id: 'Lumba-lumba', en: 'Dolphin' }, desc: { id: 'Mamalia laut yang cerdas dan suka melompat di air.', en: 'Intelligent marine mammal that loves to jump in the water.' } },
-                    { icon: '🐧', name: { id: 'Pinguin', en: 'Penguin' }, desc: { id: 'Burung yang tidak bisa terbang tapi perenang hebat di daerah dingin.', en: 'A flightless bird but an excellent swimmer in cold regions.' } },
-                    { icon: '🐝', name: { id: 'Lebah', en: 'Bee' }, desc: { id: 'Serangga pekerja keras yang menghasilkan madu manis di sarangnya.', en: 'Hardworking insect that produces sweet honey in its hive.' } },
-                    { icon: '🐯', name: { id: 'Harimau', en: 'Tiger' }, desc: { id: 'Kucing besar dengan loreng hitam di bulunya, pandai berburu.', en: 'Big cat with black stripes on its fur, skilled at hunting.' } },
-                    { icon: '🦓', name: { id: 'Zebra', en: 'Zebra' }, desc: { id: 'Hewan seperti kuda dengan belang hitam-putih di seluruh tubuhnya.', en: 'Horse-like animal with black-and-white stripes all over its body.' } },
-                    { icon: '🐒', name: { id: 'Monyet', en: 'Monkey' }, desc: { id: 'Hewan lincah yang suka memanjat pohon dan makan pisang.', en: 'Agile animal that loves climbing trees and eating bananas.' } },
-                    { icon: '🐨', name: { id: 'Koala', en: 'Koala' }, desc: { id: 'Hewan menggemaskan dari Australia yang suka tidur dan makan daun eukaliptus.', en: 'Adorable animal from Australia that loves sleeping and eating eucalyptus leaves.' } },
-                    { icon: '🐼', name: { id: 'Panda', en: 'Panda' }, desc: { id: 'Beruang hitam-putih yang lucu dan sangat suka makan bambu.', en: 'Cute black-and-white bear that loves eating bamboo.' } },
-                    { icon: '🦘', name: { id: 'Kanguru', en: 'Kangaroo' }, desc: { id: 'Hewan berkantung dari Australia yang melompat untuk bergerak.', en: 'Marsupial from Australia that hops to move around.' } },
-                    { icon: '🐊', name: { id: 'Buaya', en: 'Crocodile' }, desc: { id: 'Reptil besar yang hidup di air dengan gigi yang sangat tajam.', en: 'Large reptile living in water with very sharp teeth.' } },
-                    { icon: '🐍', name: { id: 'Ular', en: 'Snake' }, desc: { id: 'Reptil panjang tanpa kaki yang bergerak dengan cara melata.', en: 'Long legless reptile that moves by slithering.' } },
-                    { icon: '🐢', name: { id: 'Kura-kura', en: 'Turtle' }, desc: { id: 'Hewan yang memiliki tempurung keras di punggungnya sebagai pelindung.', en: 'Animal with a hard shell on its back for protection.' } },
-                    { icon: '🦜', name: { id: 'Burung Beo', en: 'Parrot' }, desc: { id: 'Burung berwarna-warni yang pintar dan bisa menirukan suara manusia.', en: 'Colorful and smart bird that can mimic human speech.' } },
-                    { icon: '🦉', name: { id: 'Burung Hantu', en: 'Owl' }, desc: { id: 'Burung yang aktif di malam hari, memiliki mata besar dan pendengaran tajam.', en: 'Nocturnal bird with large eyes and sharp hearing.' } },
-                    { icon: '🦅', name: { id: 'Elang', en: 'Eagle' }, desc: { id: 'Burung pemangsa gagah dengan penglihatan yang luar biasa tajam.', en: 'Majestic bird of prey with incredibly sharp vision.' } },
-                    { icon: '🦚', name: { id: 'Merak', en: 'Peacock' }, desc: { id: 'Burung dengan ekor bulu yang sangat indah saat dikembangkan.', en: 'Bird with beautiful tail feathers when fanned out.' } },
-                    { icon: '🦈', name: { id: 'Hiu', en: 'Shark' }, desc: { id: 'Ikan predator di laut dengan gigi tajam dan sirip yang khas.', en: 'Predatory fish in the ocean with sharp teeth and distinctive fins.' } },
-                    { icon: '🐋', name: { id: 'Paus', en: 'Whale' }, desc: { id: 'Mamalia laut raksasa, hewan terbesar yang pernah ada di Bumi.', en: 'Giant marine mammal, the largest animal ever to exist on Earth.' } },
-                    { icon: '🐙', name: { id: 'Gurita', en: 'Octopus' }, desc: { id: 'Hewan laut cerdas dengan delapan tentakel yang bisa menyemprotkan tinta.', en: 'Smart sea creature with eight tentacles that can squirt ink.' } },
-                    { icon: '🦑', name: { id: 'Cumi-cumi', en: 'Squid' }, desc: { id: 'Hewan laut bertubuh lunak dengan sepuluh tentakel, sepupu gurita.', en: 'Soft-bodied sea creature with ten tentacles, cousin of the octopus.' } },
-                    { icon: '🦀', name: { id: 'Kepiting', en: 'Crab' }, desc: { id: 'Hewan laut berkaki sepuluh dengan cangkang keras dan sepasang capit.', en: 'Decapod crustacean with a hard shell and a pair of claws.' } },
-                    { icon: '🦞', name: { id: 'Lobster', en: 'Lobster' }, desc: { id: 'Hewan laut bercangkang keras dengan tubuh panjang dan capit besar.', en: 'Hard-shelled sea creature with a long body and large claws.' } },
-                    { icon: '🦋', name: { id: 'Kupu-kupu', en: 'Butterfly' }, desc: { id: 'Serangga terbang dengan sayap berwarna-warni yang indah.', en: 'Flying insect with beautiful colorful wings.' } },
-                    { icon: '🐞', name: { id: 'Kumbang Kepik', en: 'Ladybug' }, desc: { id: 'Kumbang kecil berwarna merah dengan bintik-bintik hitam di punggungnya.', en: 'Small red beetle with black spots on its back.' } },
-                    { icon: '🐜', name: { id: 'Semut', en: 'Ant' }, desc: { id: 'Serangga kecil yang sangat kuat dan selalu bekerja sama dalam koloni.', en: 'Tiny insect that is very strong and always works together in a colony.' } },
-                    { icon: '🕷️', name: { id: 'Laba-laba', en: 'Spider' }, desc: { id: 'Bukan serangga, tapi arachnid berkaki delapan yang membuat jaring.', en: 'Not an insect, but an eight-legged arachnid that spins webs.' } },
-                    { icon: '🦂', name: { id: 'Kalajengking', en: 'Scorpion' }, desc: { id: 'Hewan dengan sengat beracun di ujung ekornya yang melengkung.', en: 'Animal with a venomous sting at the tip of its curved tail.' } },
-                    { icon: '🐸', name: { id: 'Katak', en: 'Frog' }, desc: { id: 'Amfibi yang hidup di air dan darat, suka melompat dan bersuara "kwek-kwek".', en: 'Amphibian living in water and on land, loves to jump and make "ribbit" sounds.' } },
-                    { icon: '🦎', name: { id: 'Kadal', en: 'Lizard' }, desc: { id: 'Reptil bersisik dengan empat kaki dan ekor panjang.', en: 'Scaly reptile with four legs and a long tail.' } },
-                    { icon: '🦕', name: { id: 'Dinosaurus', en: 'Dinosaur' }, desc: { id: 'Reptil raksasa yang hidup jutaan tahun lalu di zaman prasejarah.', en: 'Giant reptiles that lived millions of years ago in prehistoric times.' } },
-                    { icon: '🦖', name: { id: 'T-Rex', en: 'T-Rex' }, desc: { id: 'Tyrannosaurus Rex, dinosaurus pemangsa karnivora yang paling terkenal dan menakutkan.', en: 'Tyrannosaurus Rex, the most famous and fearsome carnivorous dinosaur predator.' } },
-                    { icon: '🦣', name: { id: 'Mammoth', en: 'Mammoth' }, desc: { id: 'Gajah purba berbulu tebal dan gading melengkung besar yang hidup di zaman es.', en: 'Woolly ancient elephant with large curved tusks that lived in the ice age.' } },
-                    { icon: '🐈', name: { id: 'Kucing', en: 'Cat' }, desc: { id: 'Hewan peliharaan populer yang lucu, suka bermain, dan mendengkur.', en: 'Popular pet that is cute, playful, and purrs.' } },
-                    { icon: '🐕', name: { id: 'Anjing', en: 'Dog' }, desc: { id: 'Sahabat terbaik manusia, hewan peliharaan yang setia dan cerdas.', en: 'Man\'s best friend, a loyal and smart pet.' } },
-                    { icon: '🐇', name: { id: 'Kelinci', en: 'Rabbit' }, desc: { id: 'Hewan berbulu lembut dengan telinga panjang yang suka makan wortel.', en: 'Soft-furred animal with long ears that loves eating carrots.' } },
-                    { icon: '🐹', name: { id: 'Hamster', en: 'Hamster' }, desc: { id: 'Hewan pengerat kecil yang lucu, sering dijadikan hewan peliharaan.', en: 'Small, cute rodent often kept as a pet.' } },
-                    { icon: '🐄', name: { id: 'Sapi', en: 'Cow' }, desc: { id: 'Hewan ternak penghasil susu dan daging yang bermanfaat bagi manusia.', en: 'Farm animal that produces milk and meat useful for humans.' } },
-                    { icon: '🐖', name: { id: 'Babi', en: 'Pig' }, desc: { id: 'Hewan ternak yang cerdas dengan hidung pesek, sering berkubang di lumpur.', en: 'Smart farm animal with a snout, often wallowing in mud.' } },
-                    { icon: '🐑', name: { id: 'Domba', en: 'Sheep' }, desc: { id: 'Hewan ternak berbulu tebal yang menghasilkan wol untuk membuat pakaian.', en: 'Thick-fleeced farm animal that produces wool for making clothes.' } },
-                    { icon: '🐐', name: { id: 'Kambing', en: 'Goat' }, desc: { id: 'Hewan ternak yang pandai memanjat dan memakan berbagai jenis tanaman.', en: 'Farm animal good at climbing and eating various types of plants.' } },
-                    { icon: '🐎', name: { id: 'Kuda', en: 'Horse' }, desc: { id: 'Hewan kuat dan cepat yang sering digunakan untuk ditunggangi atau menarik kereta.', en: 'Strong and fast animal often used for riding or pulling carriages.' } },
-                    { icon: '🐓', name: { id: 'Ayam Jantan', en: 'Rooster' }, desc: { id: 'Ayam laki-laki yang berkokok "kukuruyuk" di pagi hari untuk membangunkan kita.', en: 'Male chicken that crows "cock-a-doodle-doo" in the morning to wake us up.' } },
-                    { icon: '🦆', name: { id: 'Bebek', en: 'Duck' }, desc: { id: 'Unggas air dengan kaki berselaput untuk berenang dan paruh lebar.', en: 'Waterfowl with webbed feet for swimming and a wide beak.' } },
-                    { icon: '🦇', name: { id: 'Kelelawar', en: 'Bat' }, desc: { id: 'Satu-satunya mamalia yang bisa terbang, aktif mencari makan di malam hari.', en: 'The only mammal capable of true flight, active at night hunting for food.' } },
-                    { icon: '🦔', name: { id: 'Landak', en: 'Hedgehog' }, desc: { id: 'Hewan kecil yang tubuhnya ditutupi duri tajam untuk melindungi diri.', en: 'Small animal covered in sharp spines for protection.' } },
-                    { icon: '🐿️', name: { id: 'Tupai', en: 'Squirrel' }, desc: { id: 'Hewan pengerat lincah berekor lebat yang suka mengumpulkan kacang.', en: 'Agile rodent with a bushy tail that loves collecting nuts.' } },
-                    { icon: '🦨', name: { id: 'Sigung', en: 'Skunk' }, desc: { id: 'Hewan hitam-putih yang bisa menyemprotkan cairan berbau sangat busuk jika terancam.', en: 'Black-and-white animal that can spray a very smelly liquid when threatened.' } },
-                    { icon: '🦥', name: { id: 'Kukang', en: 'Sloth' }, desc: { id: 'Hewan yang sangat lambat bergerak, menghabiskan banyak waktu bergelantungan di pohon.', en: 'Very slow-moving animal that spends most of its time hanging in trees.' } },
+                    { 
+                        icon: '🦁', 
+                        name: { id: 'Singa', en: 'Lion', cn: '狮子' }, 
+                        desc: { id: 'Raja hutan dengan surai lebat dan auman yang keras.', en: 'King of the jungle with a thick mane and loud roar.', cn: '丛林之王，鬃毛浓密，吼声震天。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/2/22/Roar_of_a_lion_at_sunrise.ogg'
+                    },
+                    { 
+                        icon: '🐘', 
+                        name: { id: 'Gajah', en: 'Elephant', cn: '大象' }, 
+                        desc: { id: 'Hewan darat terbesar dengan belalai panjang dan telinga lebar.', en: 'Largest land animal with a long trunk and wide ears.', cn: '最大的陆地动物，长鼻子，大耳朵。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/b/b3/Elephant_trumpet.ogg'
+                    },
+                    { 
+                        icon: '🐈', 
+                        name: { id: 'Kucing', en: 'Cat', cn: '猫' }, 
+                        desc: { id: 'Hewan peliharaan lucu yang suka mengeong.', en: 'Cute pet that loves to meow.', cn: '可爱的宠物，喜欢喵喵叫。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/0/0b/Cat_meow.ogg'
+                    },
+                    { 
+                        icon: '🐕', 
+                        name: { id: 'Anjing', en: 'Dog', cn: '狗' }, 
+                        desc: { id: 'Sahabat manusia yang setia dan cerdas.', en: 'Man\'s best friend, loyal and smart.', cn: '人类最好的朋友，忠诚又聪明。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Nenad_dog_bark.ogg'
+                    },
+                    { 
+                        icon: '🐓', 
+                        name: { id: 'Ayam Jantan', en: 'Rooster', cn: '公鸡' }, 
+                        desc: { id: 'Berkokok di pagi hari untuk membangunkan kita.', en: 'Crows in the morning to wake us up.', cn: '早上打鸣叫醒我们。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/Rooster_crowing.ogg'
+                    },
+                    { 
+                        icon: '🦆', 
+                        name: { id: 'Bebek', en: 'Duck', cn: '鸭子' }, 
+                        desc: { id: 'Unggas air yang suka berenang dan berbunyi kwek-kwek.', en: 'Waterfowl that loves to swim and quack.', cn: '喜欢游泳并嘎嘎叫的水禽。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/6/62/Mallard_Ducks_quacking.ogg'
+                    },
+                    { 
+                        icon: '🐑', 
+                        name: { id: 'Domba', en: 'Sheep', cn: '绵羊' }, 
+                        desc: { id: 'Hewan berbulu tebal yang menghasilkan wol.', en: 'Thick-fleeced animal that produces wool.', cn: '产羊毛的厚毛动物。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Sheep_in_Chumthang.ogg'
+                    },
+                    { 
+                        icon: '🐸', 
+                        name: { id: 'Katak', en: 'Frog', cn: '青蛙' }, 
+                        desc: { id: 'Suka melompat dan bersuara kwek-kwek saat hujan.', en: 'Loves to jump and croak when it rains.', cn: '喜欢跳跃，下雨时会呱呱叫。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Rana_temporaria_calls.ogg'
+                    },
+                    // Item lain tanpa audio spesifik tetap ada
+                    { icon: '🦒', name: { id: 'Jerapah', en: 'Giraffe', cn: '长颈鹿' }, desc: { id: 'Hewan tertinggi di dunia.', en: 'Tallest animal on Earth.', cn: '世界上最高的动物。' } },
+                    { icon: '🐬', name: { id: 'Lumba-lumba', en: 'Dolphin', cn: '海豚' }, desc: { id: 'Mamalia laut yang cerdas.', en: 'Intelligent marine mammal.', cn: '聪明的海洋哺乳动物。' } },
+                    { icon: '🐧', name: { id: 'Pinguin', en: 'Penguin', cn: '企鹅' }, desc: { id: 'Burung perenang di daerah dingin.', en: 'Swimming bird in cold regions.', cn: '寒冷地区的游泳鸟。' } },
+                    { icon: '🐯', name: { id: 'Harimau', en: 'Tiger', cn: '老虎' }, desc: { id: 'Kucing besar dengan loreng hitam.', en: 'Big cat with black stripes.', cn: '有黑色条纹的大猫。' } },
+                    { icon: '🦓', name: { id: 'Zebra', en: 'Zebra', cn: '斑马' }, desc: { id: 'Hewan belang hitam-putih.', en: 'Black-and-white striped animal.', cn: '黑白条纹的动物。' } },
+                    { icon: '🐒', name: { id: 'Monyet', en: 'Monkey', cn: '猴子' }, desc: { id: 'Hewan lincah yang suka pisang.', en: 'Agile animal that loves bananas.', cn: '喜欢香蕉的灵活动物。' } },
+                    { icon: '🐼', name: { id: 'Panda', en: 'Panda', cn: '熊猫' }, desc: { id: 'Beruang lucu pemakan bambu.', en: 'Cute bamboo-eating bear.', cn: '吃竹子的可爱熊。' } }
                 ]
             },
             tumbuhan: {
                 color: 'green',
-                title: { id: 'Tumbuhan', en: 'Plants' },
+                title: { id: 'Tumbuhan', en: 'Plants', cn: '植物' },
                 items: [
-                    // 15++ TUMBUHAN
-                    { icon: '🌻', name: { id: 'Bunga Matahari', en: 'Sunflower' }, desc: { id: 'Bunga kuning besar yang selalu menghadap ke arah matahari.', en: 'Large yellow flower that always faces the sun.' } },
-                    { icon: '🌵', name: { id: 'Kaktus', en: 'Cactus' }, desc: { id: 'Tanaman gurun berduri yang menyimpan air di batangnya.', en: 'Spiny desert plant that stores water in its stem.' } },
-                    { icon: '🌴', name: { id: 'Pohon Kelapa', en: 'Palm Tree' }, desc: { id: 'Pohon tinggi di pantai, buahnya segar dan daunnya serbaguna.', en: 'Tall tree on the beach, its fruit is refreshing and leaves are versatile.' } },
-                    { icon: '🍄', name: { id: 'Jamur', en: 'Mushroom' }, desc: { id: 'Bukan tanaman, tapi fungi. Ada yang enak dimakan, ada yang beracun.', en: 'Not a plant, but a fungus. Some are edible, some are poisonous.' } },
-                    { icon: '🌹', name: { id: 'Mawar', en: 'Rose' }, desc: { id: 'Bunga cantik dan wangi, sering berwarna merah dan batangnya berduri.', en: 'Beautiful and fragrant flower, often red and has thorny stems.' } },
-                    { icon: '🌷', name: { id: 'Tulip', en: 'Tulip' }, desc: { id: 'Bunga berbentuk cangkir dengan warna-warni cerah, terkenal dari Belanda.', en: 'Cup-shaped flower with bright colors, famous from the Netherlands.' } },
-                    { icon: '🌸', name: { id: 'Sakura', en: 'Cherry Blossom' }, desc: { id: 'Bunga merah muda indah dari Jepang yang mekar di musim semi.', en: 'Beautiful pink flower from Japan that blooms in spring.' } },
-                    { icon: '🍁', name: { id: 'Daun Maple', en: 'Maple Leaf' }, desc: { id: 'Daun berbentuk unik yang berubah warna menjadi merah atau oranye saat musim gugur.', en: 'Uniquely shaped leaf that turns red or orange in autumn.' } },
-                    { icon: '🌲', name: { id: 'Pohon Cemara', en: 'Pine Tree' }, desc: { id: 'Pohon berdaun jarum yang selalu hijau sepanjang tahun, sering jadi pohon Natal.', en: 'Needle-leaved tree that stays green all year round, often used as Christmas tree.' } },
-                    { icon: '🌳', name: { id: 'Pohon Beringin', en: 'Banyan Tree' }, desc: { id: 'Pohon besar dan rindang dengan akar gantung yang menjuntai dari cabangnya.', en: 'Large shady tree with aerial roots hanging from its branches.' } },
-                    { icon: '🌾', name: { id: 'Padi', en: 'Rice Plant' }, desc: { id: 'Tanaman pangan penting penghasil beras, makanan pokok kita.', en: 'Important food plant that produces rice, our staple food.' } },
-                    { icon: '🌽', name: { id: 'Jagung', en: 'Corn' }, desc: { id: 'Tanaman serelia dengan tongkol berisi biji-bijian kuning manis.', en: 'Cereal plant with cobs filled with sweet yellow grains.' } },
-                    { icon: '🥕', name: { id: 'Wortel', en: 'Carrot' }, desc: { id: 'Sayuran akar berwarna oranye yang kaya vitamin A, bagus untuk mata.', en: 'Orange root vegetable rich in vitamin A, good for eyes.' } },
-                    { icon: '🍓', name: { id: 'Stroberi', en: 'Strawberry' }, desc: { id: 'Buah kecil berwarna merah dengan rasa manis asam dan biji di luarnya.', en: 'Small red fruit with a sweet-sour taste and seeds on the outside.' } },
-                    { icon: '🍉', name: { id: 'Semangka', en: 'Watermelon' }, desc: { id: 'Buah besar menyegarkan dengan daging merah berair dan kulit hijau keras.', en: 'Large refreshing fruit with juicy red flesh and hard green skin.' } }
+                    { icon: '🌻', name: { id: 'Bunga Matahari', en: 'Sunflower', cn: '向日葵' }, desc: { id: 'Bunga kuning besar yang selalu menghadap matahari.', en: 'Large yellow flower facing the sun.', cn: '总是面向太阳的大黄花。' } },
+                    { icon: '🌵', name: { id: 'Kaktus', en: 'Cactus', cn: '仙人掌' }, desc: { id: 'Tanaman berduri yang tahan panas di gurun.', en: 'Spiny plant that withstands desert heat.', cn: '沙漠中耐热的多刺植物。' } },
+                    { icon: '🌴', name: { id: 'Pohon Kelapa', en: 'Palm Tree', cn: '椰子树' }, desc: { id: 'Pohon tinggi di pantai dengan buah segar.', en: 'Tall tree on the beach with fresh fruit.', cn: '海滩上的高树，结着新鲜果实。' } },
+                    { icon: '🌹', name: { id: 'Mawar', en: 'Rose', cn: '玫瑰' }, desc: { id: 'Bunga cantik berduri dengan wangi yang harum.', en: 'Beautiful thorny flower with a sweet scent.', cn: '美丽多刺的花，香气迷人。' } },
+                    { icon: '🍄', name: { id: 'Jamur', en: 'Mushroom', cn: '蘑菇' }, desc: { id: 'Bukan tanaman, bentuknya seperti payung kecil.', en: 'Not a plant, shaped like a small umbrella.', cn: '不是植物，形状像小伞。' } },
+                    { icon: '🍓', name: { id: 'Stroberi', en: 'Strawberry', cn: '草莓' }, desc: { id: 'Buah merah bintik-bintik yang manis asam.', en: 'Red speckled fruit, sweet and sour.', cn: '红色的斑点水果，酸甜可口。' } },
+                    { icon: '🍉', name: { id: 'Semangka', en: 'Watermelon', cn: '西瓜' }, desc: { id: 'Buah besar hijau dengan daging merah berair.', en: 'Large green fruit with juicy red flesh.', cn: '绿色大水果，红瓤多汁。' } },
+                    { icon: '🥕', name: { id: 'Wortel', en: 'Carrot', cn: '胡萝卜' }, desc: { id: 'Sayuran oranye yang bagus untuk mata.', en: 'Orange vegetable good for eyes.', cn: '对眼睛有益的橙色蔬菜。' } },
+                    { icon: '🌽', name: { id: 'Jagung', en: 'Corn', cn: '玉米' }, desc: { id: 'Tanaman berbiji kuning yang manis dan enak.', en: 'Plant with sweet and tasty yellow kernels.', cn: '有甜美黄色颗粒的植物。' } },
+                    { icon: '🌸', name: { id: 'Sakura', en: 'Cherry Blossom', cn: '樱花' }, desc: { id: 'Bunga merah muda indah dari Jepang.', en: 'Beautiful pink flower from Japan.', cn: '来自日本的美丽粉色花朵。' } }
                 ]
             },
             transportasi: {
                 color: 'blue',
-                title: { id: 'Kendaraan', en: 'Vehicles' },
+                title: { id: 'Kendaraan', en: 'Vehicles', cn: '交通工具' },
                 items: [
-                    // 15++ TRANSPORTASI
-                    { icon: '🚀', name: { id: 'Roket', en: 'Rocket' }, desc: { id: 'Kendaraan super cepat untuk pergi ke luar angkasa menembus atmosfer.', en: 'Super fast vehicle to go to outer space breaking through the atmosphere.' } },
-                    { icon: '✈️', name: { id: 'Pesawat', en: 'Airplane' }, desc: { id: 'Kendaraan udara bersayap yang bisa terbang tinggi membawa penumpang.', en: 'Winged air vehicle that can fly high carrying passengers.' } },
-                    { icon: '🚁', name: { id: 'Helikopter', en: 'Helicopter' }, desc: { id: 'Kendaraan udara dengan baling-baling besar di atasnya untuk terbang tegak.', en: 'Air vehicle with large rotors on top to fly vertically.' } },
-                    { icon: '🚂', name: { id: 'Kereta Api Uap', en: 'Steam Train' }, desc: { id: 'Kereta api kuno yang digerakkan oleh tenaga uap dan mengeluarkan asap.', en: 'Old-fashioned train powered by steam and puffs out smoke.' } },
-                    { icon: '🚄', name: { id: 'Kereta Cepat', en: 'Bullet Train' }, desc: { id: 'Kereta api modern yang bisa melaju sangat cepat di atas rel khusus.', en: 'Modern train that can travel very fast on special tracks.' } },
-                    { icon: '🚢', name: { id: 'Kapal Pesiar', en: 'Cruise Ship' }, desc: { id: 'Kapal laut besar dan mewah untuk liburan mengarungi samudra.', en: 'Large luxurious ship for vacationing across the ocean.' } },
-                    { icon: '⛵', name: { id: 'Perahu Layar', en: 'Sailboat' }, desc: { id: 'Perahu yang bergerak dengan bantuan tiupan angin pada layarnya.', en: 'Boat that moves with the help of wind blowing on its sails.' } },
-                    { icon: '🚗', name: { id: 'Mobil', en: 'Car' }, desc: { id: 'Kendaraan darat beroda empat yang paling umum digunakan keluarga.', en: 'The most common four-wheeled land vehicle used by families.' } },
-                    { icon: '🚕', name: { id: 'Taksi', en: 'Taxi' }, desc: { id: 'Mobil sewaan dengan sopir yang mengantar penumpang ke tujuan dengan bayaran.', en: 'Hired car with a driver that takes passengers to their destination for a fee.' } },
-                    { icon: '🚌', name: { id: 'Bus', en: 'Bus' }, desc: { id: 'Kendaraan darat besar yang bisa mengangkut banyak penumpang sekaligus.', en: 'Large land vehicle that can carry many passengers at once.' } },
-                    { icon: '🚓', name: { id: 'Mobil Polisi', en: 'Police Car' }, desc: { id: 'Mobil dinas polisi dengan sirine dan lampu untuk tugas keamanan.', en: 'Police service car with siren and lights for security duties.' } },
-                    { icon: '🚑', name: { id: 'Ambulans', en: 'Ambulance' }, desc: { id: 'Mobil khusus untuk membawa orang sakit atau terluka ke rumah sakit dengan cepat.', en: 'Special vehicle to transport sick or injured people to the hospital quickly.' } },
-                    { icon: '🚒', name: { id: 'Mobil Pemadam', en: 'Fire Truck' }, desc: { id: 'Truk besar berisi peralatan dan air untuk memadamkan kebakaran.', en: 'Large truck loaded with equipment and water to fight fires.' } },
-                    { icon: '🚲', name: { id: 'Sepeda', en: 'Bicycle' }, desc: { id: 'Kendaraan roda dua yang digerakkan dengan cara dikayuh oleh kaki kita.', en: 'Two-wheeled vehicle powered by pedaling with our feet.' } },
-                    { icon: '🛵', name: { id: 'Sepeda Motor', en: 'Motorcycle' }, desc: { id: 'Kendaraan roda dua bermesin yang lebih cepat dari sepeda biasa.', en: 'Motorized two-wheeled vehicle that is faster than a regular bicycle.' } }
+                    { 
+                        icon: '🚂', 
+                        name: { id: 'Kereta Api', en: 'Train', cn: '火车' }, 
+                        desc: { id: 'Kendaraan panjang yang berjalan di atas rel.', en: 'Long vehicle running on tracks.', cn: '在轨道上运行的长车。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/3/36/Train_whistle_01.ogg'
+                    },
+                    { 
+                        icon: '✈️', 
+                        name: { id: 'Pesawat', en: 'Airplane', cn: '飞机' }, 
+                        desc: { id: 'Kendaraan bersayap yang terbang di udara.', en: 'Winged vehicle flying in the air.', cn: '在空中飞行的有翼交通工具。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Jet_airliner_flyover_01.ogg'
+                    },
+                    { 
+                        icon: '🚓', 
+                        name: { id: 'Mobil Polisi', en: 'Police Car', cn: '警车' }, 
+                        desc: { id: 'Mobil dengan sirine untuk pak polisi.', en: 'Car with siren for police officers.', cn: '警察用的带警笛的车。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Siren_01.ogg'
+                    },
+                    { 
+                        icon: '🏎️', 
+                        name: { id: 'Mobil Balap', en: 'Race Car', cn: '赛车' }, 
+                        desc: { id: 'Mobil super cepat di lintasan balap.', en: 'Super fast car on the race track.', cn: '赛道上的超快车。' },
+                        audio: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Formula_1_engine_sound.ogg'
+                    },
+                    // Item lain tanpa audio
+                    { icon: '🚀', name: { id: 'Roket', en: 'Rocket', cn: '火箭' }, desc: { id: 'Kendaraan ke luar angkasa.', en: 'Vehicle to outer space.', cn: '飞往太空的交通工具。' } },
+                    { icon: '🚗', name: { id: 'Mobil', en: 'Car', cn: '汽车' }, desc: { id: 'Kendaraan keluarga.', en: 'Family vehicle.', cn: '家庭用车。' } },
+                    { icon: '🚢', name: { id: 'Kapal Laut', en: 'Ship', cn: '轮船' }, desc: { id: 'Kendaraan di lautan.', en: 'Vehicle on the ocean.', cn: '海洋上的交通工具。' } },
+                    { icon: '🚲', name: { id: 'Sepeda', en: 'Bicycle', cn: '自行车' }, desc: { id: 'Kendaraan roda dua dikayuh.', en: 'Pedaled two-wheeled vehicle.', cn: '脚踏的两轮车。' } },
+                    { icon: '🚒', name: { id: 'Pemadam', en: 'Fire Truck', cn: '消防车' }, desc: { id: 'Truk pemadam api.', en: 'Fire extinguishing truck.', cn: '灭火卡车。' } },
+                    { icon: '🚑', name: { id: 'Ambulans', en: 'Ambulance', cn: '救护车' }, desc: { id: 'Membawa orang sakit.', en: 'Takes sick people.', cn: '运送病人。' } }
                 ]
             },
             tubuh: {
                 color: 'rose',
-                title: { id: 'Tubuh Kita', en: 'Our Body' },
+                title: { id: 'Tubuh Kita', en: 'Our Body', cn: '身体' },
                 items: [
-                    // 15++ TUBUH MANUSIA
-                    { icon: '🧠', name: { id: 'Otak', en: 'Brain' }, desc: { id: 'Pusat kendali di kepala untuk berpikir, belajar, dan merasakan.', en: 'Control center in the head for thinking, learning, and feeling.' } },
-                    { icon: '❤️', name: { id: 'Jantung', en: 'Heart' }, desc: { id: 'Organ di dada yang memompa darah ke seluruh bagian tubuh.', en: 'Organ in the chest that pumps blood to all parts of the body.' } },
-                    { icon: '🫁', name: { id: 'Paru-paru', en: 'Lungs' }, desc: { id: 'Organ pernapasan di dada untuk mengambil oksigen dari udara.', en: 'Respiratory organs in the chest for taking oxygen from the air.' } },
-                    { icon: '🦴', name: { id: 'Tulang', en: 'Bone' }, desc: { id: 'Kerangka keras di dalam tubuh yang memberi bentuk dan melindungi organ.', en: 'Hard framework inside the body that gives shape and protects organs.' } },
-                    { icon: '💪', name: { id: 'Otot', en: 'Muscle' }, desc: { id: 'Jaringan di bawah kulit yang membantu kita bergerak dan mengangkat beban.', en: 'Tissue under the skin that helps us move and lift things.' } },
-                    { icon: '👀', name: { id: 'Mata', en: 'Eye' }, desc: { id: 'Indra penglihat untuk melihat dunia, warna, dan cahaya.', en: 'Sense of sight to see the world, colors, and light.' } },
-                    { icon: '👂', name: { id: 'Telinga', en: 'Ear' }, desc: { id: 'Indra pendengar untuk mendengar berbagai macam suara.', en: 'Sense of hearing to detect various sounds.' } },
-                    { icon: '👃', name: { id: 'Hidung', en: 'Nose' }, desc: { id: 'Indra pencium untuk mencium bau dan jalan masuk udara saat bernapas.', en: 'Sense of smell to detect scents and entry way for air when breathing.' } },
-                    { icon: '👅', name: { id: 'Lidah', en: 'Tongue' }, desc: { id: 'Indra pengecap di dalam mulut untuk merasakan rasa makanan (manis, asin, dll).', en: 'Sense of taste inside the mouth to perceive food flavors (sweet, salty, etc).' } },
-                    { icon: '🦷', name: { id: 'Gigi', en: 'Tooth' }, desc: { id: 'Bagian keras di mulut untuk mengunyah dan menghaluskan makanan.', en: 'Hard parts in the mouth for chewing and grinding food.' } },
-                    { icon: '🖐️', name: { id: 'Tangan', en: 'Hand' }, desc: { id: 'Bagian tubuh untuk memegang, meraba, menulis, dan melakukan banyak hal.', en: 'Body part for holding, touching, writing, and doing many things.' } },
-                    { icon: '🦶', name: { id: 'Kaki', en: 'Foot' }, desc: { id: 'Bagian tubuh paling bawah untuk berdiri, berjalan, berlari, dan melompat.', en: 'Lowermost body part for standing, walking, running, and jumping.' } },
-                    { icon: '🩸', name: { id: 'Darah', en: 'Blood' }, desc: { id: 'Cairan merah yang mengalir di tubuh membawa nutrisi dan oksigen.', en: 'Red fluid flowing in the body carrying nutrients and oxygen.' } },
-                    { icon: '🤢', name: { id: 'Perut', en: 'Stomach' }, desc: { id: 'Tempat makanan ditampung dan dicerna setelah kita telan.', en: 'Where food is stored and digested after we swallow it.' } }
+                    { icon: '🧠', name: { id: 'Otak', en: 'Brain', cn: '大脑' }, desc: { id: 'Pusat berpikir di dalam kepala.', en: 'Thinking center inside the head.', cn: '头脑中的思考中心。' } },
+                    { icon: '❤️', name: { id: 'Jantung', en: 'Heart', cn: '心脏' }, desc: { id: 'Memompa darah ke seluruh tubuh.', en: 'Pumps blood to the whole body.', cn: '向全身输送血液。' } },
+                    { icon: '👀', name: { id: 'Mata', en: 'Eye', cn: '眼睛' }, desc: { id: 'Untuk melihat indahnya dunia.', en: 'To see the beauty of the world.', cn: '用来观看美丽的世界。' } },
+                    { icon: '👂', name: { id: 'Telinga', en: 'Ear', cn: '耳朵' }, desc: { id: 'Untuk mendengar suara dan musik.', en: 'To hear sounds and music.', cn: '用来听声音和音乐。' } },
+                    { icon: '👃', name: { id: 'Hidung', en: 'Nose', cn: '鼻子' }, desc: { id: 'Untuk mencium bau harum dan bernapas.', en: 'To smell scents and breathe.', cn: '用来闻气味和呼吸。' } },
+                    { icon: '🦷', name: { id: 'Gigi', en: 'Tooth', cn: '牙齿' }, desc: { id: 'Untuk mengunyah makanan agar halus.', en: 'To chew food until smooth.', cn: '用来咀嚼食物。' } },
+                    { icon: '🖐️', name: { id: 'Tangan', en: 'Hand', cn: '手' }, desc: { id: 'Untuk memegang dan menulis.', en: 'To hold and write.', cn: '用来拿东西和写字。' } },
+                    { icon: '🦶', name: { id: 'Kaki', en: 'Foot', cn: '脚' }, desc: { id: 'Untuk berjalan dan berlari.', en: 'To walk and run.', cn: '用来走路和跑步。' } },
+                    { icon: '🦴', name: { id: 'Tulang', en: 'Bone', cn: '骨头' }, desc: { id: 'Kerangka keras penopang tubuh.', en: 'Hard framework supporting the body.', cn: '支撑身体的坚硬骨架。' } },
+                    { icon: '👅', name: { id: 'Lidah', en: 'Tongue', cn: '舌头' }, desc: { id: 'Untuk merasakan rasa makanan.', en: 'To taste food.', cn: '用来品尝食物的味道。' } }
                 ]
             },
             angkasa: {
                 color: 'indigo',
-                title: { id: 'Angkasa', en: 'Space' },
+                title: { id: 'Angkasa', en: 'Space', cn: '太空' },
                 items: [
-                    // 15++ ANGKASA
-                    { icon: '☀️', name: { id: 'Matahari', en: 'Sun' }, desc: { id: 'Bintang di pusat tata surya kita yang memberi cahaya dan panas.', en: 'The star at the center of our solar system providing light and heat.' } },
-                    { icon: '🌍', name: { id: 'Bumi', en: 'Earth' }, desc: { id: 'Planet tempat tinggal kita, satu-satunya yang diketahui memiliki kehidupan.', en: 'Our home planet, the only one known to harbor life.' } },
-                    { icon: '🌙', name: { id: 'Bulan', en: 'Moon' }, desc: { id: 'Satelit alami Bumi yang bersinar di malam hari memantulkan cahaya matahari.', en: 'Earth\'s natural satellite that shines at night reflecting sunlight.' } },
-                    { icon: '⭐', name: { id: 'Bintang', en: 'Star' }, desc: { id: 'Bola gas panas raksasa di langit malam yang terlihat seperti titik cahaya.', en: 'Giant ball of hot gas in the night sky appearing as a point of light.' } },
-                    { icon: '🪐', name: { id: 'Saturnus', en: 'Saturn' }, desc: { id: 'Planet indah dengan sistem cincin besar yang terbuat dari es dan batu.', en: 'Beautiful planet with a large ring system made of ice and rock.' } },
-                    { icon: '🔴', name: { id: 'Mars', en: 'Mars' }, desc: { id: 'Planet Merah, tetangga Bumi yang permukaannya berdebu dan kemerahan.', en: 'The Red Planet, Earth\'s neighbor with a dusty reddish surface.' } },
-                    { icon: '🌕', name: { id: 'Jupiter', en: 'Jupiter' }, desc: { id: 'Planet terbesar di tata surya kita, bola gas raksasa dengan bintik merah besar.', en: 'The largest planet in our solar system, a gas giant with a great red spot.' } },
-                    { icon: '🔵', name: { id: 'Neptunus', en: 'Neptune' }, desc: { id: 'Planet terjauh yang dingin dan berwarna biru tua karena gas di atmosfernya.', en: 'The farthest planet, cold and dark blue due to gases in its atmosphere.' } },
-                    { icon: '☄️', name: { id: 'Komet', en: 'Comet' }, desc: { id: 'Benda langit dari es dan debu yang memiliki "ekor" bercahaya saat dekat matahari.', en: 'Celestial body of ice and dust that develops a glowing "tail" near the sun.' } },
-                    { icon: '🪨', name: { id: 'Asteroid', en: 'Asteroid' }, desc: { id: 'Batu ruang angkasa yang mengorbit matahari, kebanyakan di antara Mars dan Jupiter.', en: 'Space rock orbiting the sun, mostly found between Mars and Jupiter.' } },
-                    { icon: '🌌', name: { id: 'Galaksi', en: 'Galaxy' }, desc: { id: 'Kumpulan milyaran bintang, gas, dan debu. Kita tinggal di Galaksi Bima Sakti.', en: 'A collection of billions of stars, gas, and dust. We live in the Milky Way Galaxy.' } },
-                    { icon: '🕳️', name: { id: 'Lubang Hitam', en: 'Black Hole' }, desc: { id: 'Tempat di ruang angkasa dengan gravitasi sangat kuat hingga cahaya pun tersedot.', en: 'A place in space with gravity so strong that not even light can escape.' } },
-                    { icon: '🧑‍🚀', name: { id: 'Astronot', en: 'Astronaut' }, desc: { id: 'Orang yang dilatih untuk melakukan perjalanan dan bekerja di luar angkasa.', en: 'A person trained to travel and work in outer space.' } },
-                    { icon: '🛰️', name: { id: 'Satelit Buatan', en: 'Artificial Satellite' }, desc: { id: 'Alat buatan manusia yang mengorbit Bumi untuk komunikasi atau cuaca.', en: 'Man-made device orbiting Earth for communication or weather.' } },
-                    { icon: '👽', name: { id: 'Alien', en: 'Alien' }, desc: { id: 'Makhluk asing yang mungkin hidup di planet lain di luar Bumi. (Khayalan)', en: 'Extraterrestrial being that might live on other planets beyond Earth. (Fictional)' } }
+                    { icon: '☀️', name: { id: 'Matahari', en: 'Sun', cn: '太阳' }, desc: { id: 'Pusat tata surya yang panas.', en: 'Hot center of the solar system.', cn: '太阳系的炽热中心。' } },
+                    { icon: '🌍', name: { id: 'Bumi', en: 'Earth', cn: '地球' }, desc: { id: 'Planet tempat tinggal kita.', en: 'The planet we live on.', cn: '我们居住的星球。' } },
+                    { icon: '🌙', name: { id: 'Bulan', en: 'Moon', cn: '月亮' }, desc: { id: 'Teman Bumi di malam hari.', en: 'Earth\'s companion at night.', cn: '地球夜晚的伙伴。' } },
+                    { icon: '⭐', name: { id: 'Bintang', en: 'Star', cn: '星星' }, desc: { id: 'Titik cahaya di langit malam.', en: 'Points of light in the night sky.', cn: '夜空中的光点。' } },
+                    { icon: '🪐', name: { id: 'Saturnus', en: 'Saturn', cn: '土星' }, desc: { id: 'Planet cantik dengan cincin.', en: 'Beautiful planet with rings.', cn: '带光环的美丽行星。' } },
+                    { icon: '🚀', name: { id: 'Astronot', en: 'Astronaut', cn: '宇航员' }, desc: { id: 'Orang yang pergi ke luar angkasa.', en: 'Person who goes to outer space.', cn: '去太空的人。' } },
+                    { icon: '👽', name: { id: 'Alien', en: 'Alien', cn: '外星人' }, desc: { id: 'Makhluk asing dari planet lain.', en: 'Beings from other planets.', cn: '来自其他星球的生物。' } },
+                    { icon: '☄️', name: { id: 'Komet', en: 'Comet', cn: '彗星' }, desc: { id: 'Bintang berekor yang melintas.', en: 'Shooting star passing by.', cn: '飞过的扫帚星。' } },
+                    { icon: '🕳️', name: { id: 'Lubang Hitam', en: 'Black Hole', cn: '黑洞' }, desc: { id: 'Menyedot segala benda di dekatnya.', en: 'Sucks in everything nearby.', cn: '吸入附近所有物体。' } },
+                    { icon: '🛰️', name: { id: 'Satelit', en: 'Satellite', cn: '卫星' }, desc: { id: 'Alat pengamat Bumi dari angkasa.', en: 'Device observing Earth from space.', cn: '从太空观察地球的设备。' } }
                 ]
             },
             profesi: {
                 color: 'yellow',
-                title: { id: 'Profesi', en: 'Professions' },
+                title: { id: 'Profesi', en: 'Professions', cn: '职业' },
                 items: [
-                    // 15++ PROFESI
-                    { icon: '👨‍⚕️', name: { id: 'Dokter', en: 'Doctor' }, desc: { id: 'Orang yang ahli mengobati penyakit dan menjaga kesehatan kita.', en: 'A person skilled in treating diseases and maintaining our health.' } },
-                    { icon: '👩‍⚕️', name: { id: 'Perawat', en: 'Nurse' }, desc: { id: 'Orang yang membantu dokter merawat pasien di rumah sakit.', en: 'A person who helps doctors care for patients in the hospital.' } },
-                    { icon: '👮', name: { id: 'Polisi', en: 'Police Officer' }, desc: { id: 'Penegak hukum yang menjaga keamanan dan ketertiban masyarakat.', en: 'Law enforcer who maintains public safety and order.' } },
-                    { icon: '👨‍🚒', name: { id: 'Pemadam Kebakaran', en: 'Firefighter' }, desc: { id: 'Penyelamat yang bertugas memadamkan api kebakaran dan menolong korban.', en: 'Rescuer tasked with extinguishing fires and helping victims.' } },
-                    { icon: '👩‍🏫', name: { id: 'Guru', en: 'Teacher' }, desc: { id: 'Pendidik yang mengajar murid di sekolah agar menjadi pintar.', en: 'Educator who teaches students at school to become knowledgeable.' } },
-                    { icon: '👨‍🍳', name: { id: 'Koki', en: 'Chef' }, desc: { id: 'Ahli masak yang menyiapkan makanan lezat di restoran.', en: 'Cooking expert who prepares delicious food in a restaurant.' } },
-                    { icon: '👨‍🌾', name: { id: 'Petani', en: 'Farmer' }, desc: { id: 'Orang yang menanam padi, sayur, dan buah di sawah atau ladang.', en: 'Person who grows rice, vegetables, and fruits in fields or farms.' } },
-                    { icon: '👷', name: { id: 'Insinyur Sipil', en: 'Civil Engineer' }, desc: { id: 'Ahli yang merancang dan membangun gedung, jembatan, dan jalan.', en: 'Expert who designs and builds buildings, bridges, and roads.' } },
-                    { icon: '👨‍🎨', name: { id: 'Seniman', en: 'Artist' }, desc: { id: 'Orang kreatif yang membuat karya seni seperti lukisan atau patung.', en: 'Creative person who makes artworks like paintings or sculptures.' } },
-                    { icon: '👨‍✈️', name: { id: 'Pilot', en: 'Pilot' }, desc: { id: 'Orang yang mengemudikan pesawat terbang di udara.', en: 'Person who flies an airplane in the air.' } },
-                    { icon: '👨‍🚀', name: { id: 'Astronot', en: 'Astronaut' }, desc: { id: 'Penjelajah ruang angkasa yang terbang dengan roket.', en: 'Space explorer who flies in a rocket.' } },
-                    { icon: '🕵️', name: { id: 'Detektif', en: 'Detective' }, desc: { id: 'Penyelidik yang mencari bukti untuk memecahkan kasus kejahatan.', en: 'Investigator who looks for clues to solve crime cases.' } },
-                    { icon: '👨‍🔧', name: { id: 'Mekanik', en: 'Mechanic' }, desc: { id: 'Ahli yang memperbaiki mesin kendaraan atau alat yang rusak.', en: 'Expert who repairs broken vehicle engines or tools.' } },
-                    { icon: '👨‍🔬', name: { id: 'Ilmuwan', en: 'Scientist' }, desc: { id: 'Peneliti yang melakukan percobaan untuk menemukan hal baru.', en: 'Researcher who performs experiments to discover new things.' } },
-                    { icon: '🧑‍⚖️', name: { id: 'Hakim', en: 'Judge' }, desc: { id: 'Pejabat di pengadilan yang memutuskan hukuman secara adil.', en: 'Official in court who decides sentences fairly.' } }
+                    { icon: '👨‍⚕️', name: { id: 'Dokter', en: 'Doctor', cn: '医生' }, desc: { id: 'Menyembuhkan orang sakit.', en: 'Cures sick people.', cn: '治愈病人。' } },
+                    { icon: '👮', name: { id: 'Polisi', en: 'Police', cn: '警察' }, desc: { id: 'Menjaga keamanan kita.', en: 'Keeps us safe.', cn: '保卫我们的安全。' } },
+                    { icon: '👨‍🚒', name: { id: 'Pemadam', en: 'Firefighter', cn: '消防员' }, desc: { id: 'Memadamkan api kebakaran.', en: 'Extinguishes fires.', cn: '扑灭火灾。' } },
+                    { icon: '👩‍🏫', name: { id: 'Guru', en: 'Teacher', cn: '老师' }, desc: { id: 'Mengajar murid di sekolah.', en: 'Teaches students at school.', cn: '在学校教学生。' } },
+                    { icon: '👨‍🍳', name: { id: 'Koki', en: 'Chef', cn: '厨师' }, desc: { id: 'Memasak makanan lezat.', en: 'Cooks delicious food.', cn: '烹饪美味的食物。' } },
+                    { icon: '👨‍🚀', name: { id: 'Astronot', en: 'Astronaut', cn: '宇航员' }, desc: { id: 'Bekerja di luar angkasa.', en: 'Works in outer space.', cn: '在太空工作。' } },
+                    { icon: '👨‍🌾', name: { id: 'Petani', en: 'Farmer', cn: '农民' }, desc: { id: 'Menanam padi dan sayuran.', en: 'Grows rice and vegetables.', cn: '种植水稻和蔬菜。' } },
+                    { icon: '👨‍✈️', name: { id: 'Pilot', en: 'Pilot', cn: '飞行员' }, desc: { id: 'Mengemudikan pesawat terbang.', en: 'Flies airplanes.', cn: '驾驶飞机。' } },
+                    { icon: '👨‍🎨', name: { id: 'Pelukis', en: 'Artist', cn: '画家' }, desc: { id: 'Menggambar lukisan indah.', en: 'Paints beautiful pictures.', cn: '画美丽的画。' } },
+                    { icon: '🕵️', name: { id: 'Detektif', en: 'Detective', cn: '侦探' }, desc: { id: 'Mencari jejak misterius.', en: 'Looks for mysterious clues.', cn: '寻找神秘线索。' } }
                 ]
             }
         };
@@ -325,18 +351,19 @@
         let currentItem = null;
 
         function toggleLanguage() {
-            currentLang = currentLang === 'id' ? 'en' : 'id';
+            // Cycle: ID -> EN -> CN -> ID
+            langIndex = (langIndex + 1) % langs.length;
+            currentLang = langs[langIndex];
             
-            // Update Ikon Bendera (Contoh sederhana: ID=MerahPutih, EN=UnionJack/USFlag)
-            // Menggunakan link gambar eksternal untuk contoh
-            const flagUrl = currentLang === 'id' 
-                ? "https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" 
-                : "https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of the_United_States.svg";
-            document.getElementById('lang-icon').src = flagUrl;
+            // Update Ikon & Label Bendera
+            document.getElementById('lang-icon').src = flagIcons[currentLang];
+            document.getElementById('lang-label').innerText = langLabels[currentLang];
 
-            // Update Teks di Halaman Utama
+            // Update Teks Statis di Halaman Utama
             document.querySelectorAll('[data-lang-id]').forEach(el => {
-                el.innerText = el.getAttribute(`data-lang-${currentLang}`);
+                // Ambil teks dari atribut data-lang-{currentLang}
+                const translatedText = el.getAttribute(`data-lang-${currentLang}`);
+                if (translatedText) el.innerText = translatedText;
             });
 
             // Update Teks di List Screen (Jika sedang terbuka)
@@ -344,15 +371,22 @@
             const currentCategoryKey = headerTitle.getAttribute('data-category-key');
             if (!listScreen.classList.contains('translate-x-full') && currentCategoryKey) {
                  headerTitle.innerText = encyclopedia[currentCategoryKey].title[currentLang];
-                 openCategory(currentCategoryKey); // Render ulang item list
+                 // Re-render items untuk update bahasa item list
+                 openCategory(currentCategoryKey); 
             }
 
             // Update Teks di Detail Modal (Jika sedang terbuka)
             if (!detailModal.classList.contains('hidden') && currentItem) {
                 document.getElementById('detail-name').innerText = currentItem.name[currentLang];
                 document.getElementById('detail-desc').innerText = currentItem.desc[currentLang];
+                
+                // Update teks tombol "Bacakan"
                 const speakBtnSpan = document.querySelector('#detail-modal button span[data-lang-id]');
                 if(speakBtnSpan) speakBtnSpan.innerText = speakBtnSpan.getAttribute(`data-lang-${currentLang}`);
+                
+                // Update tombol "Dengar Suara" (jika ada)
+                const soundBtnSpan = document.querySelector('#btn-real-sound span[data-lang-id]');
+                if(soundBtnSpan) soundBtnSpan.innerText = soundBtnSpan.getAttribute(`data-lang-${currentLang}`);
             }
         }
 
@@ -363,6 +397,7 @@
             const container = document.getElementById('items-container');
 
             // Set Warna & Judul Header Sesuai Bahasa
+            // Remove old bg classes safely (simple approach: rewrite className)
             header.className = `p-4 flex items-center gap-4 shadow-md text-white transition-colors duration-300 bg-${data.color}-500`;
             title.innerText = data.title[currentLang];
             title.setAttribute('data-category-key', key); // Simpan key untuk referensi bahasa
@@ -374,14 +409,22 @@
                 btn.className = `bg-white p-4 rounded-2xl shadow-sm border-2 border-${data.color}-100 hover:border-${data.color}-400 hover:shadow-md transition flex items-center gap-4 text-left group`;
                 btn.onclick = () => showDetail(item, data.color);
                 
-                const clickToLearnText = currentLang === 'id' ? 'Klik untuk belajar' : 'Click to learn';
+                const clickToLearnText = {
+                    id: 'Klik untuk belajar',
+                    en: 'Click to learn',
+                    cn: '点击学习'
+                };
+                
+                // Indikator Audio (Icon kecil jika ada suara asli)
+                const audioIcon = item.audio ? `<i class="fa-solid fa-music text-${data.color}-400 ml-auto opacity-50"></i>` : '';
                 
                 btn.innerHTML = `
                     <div class="w-16 h-16 bg-${data.color}-50 rounded-full flex items-center justify-center text-4xl group-hover:scale-110 transition duration-300">${item.icon}</div>
-                    <div>
+                    <div class="flex-1">
                         <h3 class="font-bold text-lg text-gray-800 group-hover:text-${data.color}-600 transition">${item.name[currentLang]}</h3>
-                        <p class="text-xs text-gray-400">${clickToLearnText}</p>
+                        <p class="text-xs text-gray-400">${clickToLearnText[currentLang]}</p>
                     </div>
+                    ${audioIcon}
                 `;
                 container.appendChild(btn);
             });
@@ -392,6 +435,7 @@
         function goHome() {
             listScreen.classList.add('translate-x-full');
             window.speechSynthesis.cancel();
+            document.getElementById('effectPlayer').pause();
         }
 
         function showDetail(item, color) {
@@ -402,8 +446,19 @@
             document.getElementById('detail-name').innerText = item.name[currentLang];
             document.getElementById('detail-desc').innerText = item.desc[currentLang];
             
-            const speakBtnSpan = document.querySelector('#detail-modal button span[data-lang-id]');
+            // Update Tombol Bacakan
+            const speakBtnSpan = document.querySelector('button[onclick="speakText()"] span');
             if(speakBtnSpan) speakBtnSpan.innerText = speakBtnSpan.getAttribute(`data-lang-${currentLang}`);
+
+            // Update Tombol Suara Asli
+            const soundBtn = document.getElementById('btn-real-sound');
+            if (item.audio) {
+                soundBtn.classList.remove('hidden');
+                const soundBtnSpan = soundBtn.querySelector('span');
+                if(soundBtnSpan) soundBtnSpan.innerText = soundBtnSpan.getAttribute(`data-lang-${currentLang}`);
+            } else {
+                soundBtn.classList.add('hidden');
+            }
 
             // Update Warna Background Icon
             const bg = document.getElementById('detail-bg');
@@ -419,22 +474,42 @@
         function closeDetail() {
             detailModal.classList.add('hidden');
             window.speechSynthesis.cancel();
+            document.getElementById('effectPlayer').pause();
         }
 
-        // --- 3. FITUR SUARA (BILINGUAL Text to Speech) ---
+        // --- 3. FITUR SUARA (TRILINGUAL Text to Speech) ---
         function speakText() {
             if (!currentItem) return;
-            
             window.speechSynthesis.cancel();
+            document.getElementById('effectPlayer').pause(); // Stop SFX jika ada
 
-            const text = `${currentItem.name[currentLang]}. ${currentItem.desc[currentLang]}`;
+            const text = currentLang === 'cn' 
+                ? `${currentItem.name[currentLang]}。${currentItem.desc[currentLang]}` 
+                : `${currentItem.name[currentLang]}. ${currentItem.desc[currentLang]}`; 
+
             const utterance = new SpeechSynthesisUtterance(text);
-            // Set bahasa TTS sesuai pilihan user
-            utterance.lang = currentLang === 'id' ? 'id-ID' : 'en-US'; 
+            
+            if (currentLang === 'id') utterance.lang = 'id-ID';
+            else if (currentLang === 'en') utterance.lang = 'en-US';
+            else if (currentLang === 'cn') utterance.lang = 'zh-CN'; 
+
             utterance.rate = 0.9;
             utterance.pitch = 1.1;
 
             window.speechSynthesis.speak(utterance);
+        }
+
+        // --- 4. FITUR SUARA ASLI (SFX) ---
+        function playRealSound() {
+            if (!currentItem || !currentItem.audio) return;
+            
+            // Stop speech
+            window.speechSynthesis.cancel();
+            
+            const player = document.getElementById('effectPlayer');
+            player.src = currentItem.audio;
+            player.volume = 1.0;
+            player.play();
         }
     </script>
 </body>
